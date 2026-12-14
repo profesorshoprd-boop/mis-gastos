@@ -8,20 +8,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mis Gastos">
-<meta name="theme-color" content="#0e9f6e">
+<meta name="theme-color" content="#e0457b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f5; --card:#ffffff; --ink:#14201b; --muted:#68766f; --line:#e2e8e5;
-  --acc:#0e9f6e; --acc-soft:#e3f6ee; --bad:#d9480f; --bad-soft:#fdebe1; --warn:#e8a317;
+  --bg:#fbf4f7; --card:#ffffff; --ink:#2a1520; --muted:#8a6b78; --line:#f1dfe7;
+  --acc:#e0457b; --acc-soft:#fde7ef; --bad:#d9480f; --bad-soft:#fdebe1; --warn:#e8a317;
   --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0f1513;--card:#18201d;--ink:#e8efeb;--muted:#93a39b;--line:#28322e;
-  --acc:#34c48b;--acc-soft:#173328;--bad:#ff7b45;--bad-soft:#3a2016;--shadow:none}
+  :root{--bg:#160f12;--card:#21171c;--ink:#f3e8ed;--muted:#b199a4;--line:#36262e;
+  --acc:#ff7aa8;--acc-soft:#3a1a27;--bad:#ff7b45;--bad-soft:#3a2016;--shadow:none}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px}
@@ -57,7 +57,7 @@ nav .in{display:flex;max-width:520px;width:100%;justify-content:space-around;ali
 nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:6px 8px;cursor:pointer;font-weight:600}
 nav button b{font-size:20px;line-height:1}
 nav button.on{color:var(--acc)}
-nav .plus{background:var(--acc);color:#fff;width:52px;height:52px;border-radius:18px;justify-content:center;margin-top:-22px;box-shadow:0 6px 16px rgba(14,159,110,.35)}
+nav .plus{background:var(--acc);color:#fff;width:52px;height:52px;border-radius:18px;justify-content:center;margin-top:-22px;box-shadow:0 6px 16px rgba(224,69,123,.35)}
 nav .plus b{font-size:28px;font-weight:400}
 .view{display:none}.view.on{display:block}
 .field{margin-bottom:14px}
@@ -132,7 +132,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 <body>
 <div class="app">
   <header>
-    <h1>Mis <span>Gastos</span> <small style="font-size:11px;color:var(--muted);font-weight:600">n1</small></h1>
+    <h1>Mis <span>Gastos</span> <small style="font-size:11px;color:var(--muted);font-weight:600">n2</small></h1>
     <div class="sync" id="sync">Cargando…</div>
   </header>
   <div class="notice" id="notice"></div>
@@ -661,7 +661,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&getPin()&&
 if(getPin())lkShow("open");
 
 /* ---------- actualización automática ---------- */
-const VER="n1";
+const VER="n2";
 async function checkUpdate(){try{const r=await fetch("./index.html?t="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const VER="(v\d+)"/);
   if(m&&m[1]!==VER&&!$("sheet-bg").classList.contains("on")&&view!=="agregar"){toast("Actualizando a "+m[1]+"…");setTimeout(()=>location.replace("./?v="+m[1]),800)}}catch(e){}}
 setTimeout(checkUpdate,1500);
